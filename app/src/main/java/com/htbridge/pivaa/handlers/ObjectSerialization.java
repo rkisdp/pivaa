@@ -8,8 +8,10 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InvalidClassException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.ObjectStreamClass;
 import java.io.Serializable;
 
 public class ObjectSerialization implements Serializable {
@@ -66,7 +68,15 @@ public class ObjectSerialization implements Serializable {
         try {
             File f = new File(this.location);
             FileInputStream fis = new FileInputStream(f);
-            ObjectInputStream is = new ObjectInputStream(fis);
+            ObjectInputStream is = new ObjectInputStream(fis) {
+                @Override
+                protected Class<?> resolveClass(ObjectStreamClass desc) throws IOException, ClassNotFoundException {
+                    if (!desc.getName().equals(ObjectSerialization.class.getName())) {
+                        throw new InvalidClassException("Unauthorized deserialization: ", desc.getName());
+                    }
+                    return super.resolveClass(desc);
+                }
+            };
             ObjectSerialization des = (ObjectSerialization) is.readObject();
             is.close();
             fis.close();

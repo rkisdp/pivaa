@@ -34,12 +34,12 @@ public final class Encryption {
     }
 
     /**
-     * Weak random number generator
+     * Cryptographically secure random number generator
      * @return
      */
     public static String rng() {
-        Random rnd = new Random();
-        int n = rnd.nextInt(100000) + 1;
+        java.security.SecureRandom secureRandom = new java.security.SecureRandom();
+        int n = secureRandom.nextInt(100000) + 1;
 
         return Integer.toString(n);
     }

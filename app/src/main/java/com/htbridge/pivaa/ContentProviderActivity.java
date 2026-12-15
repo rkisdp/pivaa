@@ -41,6 +41,8 @@ public class ContentProviderActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().setFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE,
+                android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_content_provider);
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
@@ -67,7 +69,6 @@ public class ContentProviderActivity extends AppCompatActivity {
                     while (!cursor.isAfterLast()) {
                         String e = DatabaseUtils.dumpCurrentRowToString(cursor);
 
-                        Log.d("htbridge", e);
                         sb.append(e).append("\n");
 
                         cursor.moveToNext();
