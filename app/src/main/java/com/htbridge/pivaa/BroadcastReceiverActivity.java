@@ -44,6 +44,8 @@ public class BroadcastReceiverActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().setFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE,
+                android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_broadcast_receiver);
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
@@ -56,7 +58,7 @@ public class BroadcastReceiverActivity extends AppCompatActivity {
         // setting up configuration for WebView
         webSettings.setJavaScriptEnabled(true);
         webSettings.setAllowFileAccess(true);
-        webSettings.setAllowUniversalAccessFromFileURLs(true);
+        webSettings.setAllowUniversalAccessFromFileURLs(false);
 
         location = this.getExternalFilesDir(null) + "/broadcast.html";
         myWebView.loadUrl("file://" + location);
@@ -86,6 +88,7 @@ public class BroadcastReceiverActivity extends AppCompatActivity {
 
                 Intent intent = new Intent();
                 intent.setAction("service.vulnerable.vulnerableservice.LOG");
+                intent.setPackage(BroadcastReceiverActivity.this.getPackageName());
                 intent.putExtra("data", input_broadcast);
                 intent.putExtra("location", location);
 
